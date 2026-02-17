@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What Time For Us</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+        .mood-badge {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-mood {
+            animation: fadeInDown 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-900 flex items-center justify-center p-4 text-slate-100 selection:bg-rose-500 selection:text-white">
+
+    <div class="max-w-md w-full space-y-6">
+        
+        <!-- Header -->
+        <div class="text-center">
+            <div class="inline-flex items-center justify-center p-3 bg-slate-800 rounded-full mb-2 shadow-lg ring-1 ring-slate-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-rose-400 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span class="font-medium text-slate-300 text-sm">What time for us rn</span>
+            </div>
+        </div>
+
+        <!-- Hayden's Card -->
+        <div class="bg-slate-800/50 backdrop-blur-sm rounded-3xl p-6 border border-slate-700 shadow-xl relative overflow-hidden">
+            <div class="flex justify-between items-start mb-4">
+                <h2 class="text-sm font-bold tracking-widest text-indigo-400 uppercase">Hayden</h2>
+                <button onclick="openMoodModal('hayden')" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-indigo-600 text-slate-200 transition-colors active:scale-95">
+                    Set Mood
+                </button>
+            </div>
+            
+            <div id="hayden-mood-container" class="min-h-[32px] mb-2 flex items-center">
+                <div id="hayden-mood-display" class="mood-badge text-xs px-3 py-1.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 hidden italic font-medium animate-mood"></div>
+            </div>
+
+            <div class="mt-1">
+                <div id="hayden-time" class="text-5xl font-black tracking-tight text-white tabular-nums leading-tight">--:--:--</div>
+                <div id="hayden-date" class="text-slate-400 text-sm font-medium mt-1">---, --- --</div>
+            </div>
+        </div>
+
+        <!-- Heart Divider -->
+        <div class="relative flex items-center justify-center py-0">
+            <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-slate-800"></div>
+            </div>
+            <div class="relative bg-slate-900 px-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-rose-500 animate-pulse fill-rose-500/20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Rae's Card -->
+        <div class="bg-slate-800/50 backdrop-blur-sm rounded-3xl p-6 border border-slate-700 shadow-xl relative overflow-hidden">
+            <div class="flex justify-between items-start mb-4">
+                <h2 class="text-sm font-bold tracking-widest text-rose-400 uppercase">Rae</h2>
+                <button onclick="openMoodModal('rae')" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-rose-600 text-slate-200 transition-colors active:scale-95">
+                    Set Mood
+                </button>
+            </div>
+
+            <div id="rae-mood-container" class="min-h-[32px] mb-2 flex items-center">
+                <div id="rae-mood-display" class="mood-badge text-xs px-3 py-1.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 hidden italic font-medium animate-mood"></div>
+            </div>
+
+            <div class="mt-1">
+                <div id="rae-time" class="text-5xl font-black tracking-tight text-white tabular-nums leading-tight">--:--:--</div>
+                <div id="rae-date" class="text-slate-400 text-sm font-medium mt-1">---, --- --</div>
+            </div>
+        </div>
+
+        <!-- Password/Mood Modal -->
+        <div id="mood-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden items-center justify-center p-4 z-50">
+            <div class="bg-slate-800 border border-slate-700 p-6 rounded-2xl w-full max-w-sm space-y-4 shadow-2xl">
+                <h3 id="modal-title" class="text-lg font-bold text-white">Set Mood</h3>
+                <div class="space-y-3">
+                    <input type="password" id="pass-input" placeholder="Password" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    <input type="text" id="mood-input" placeholder="How are you feeling?" maxlength="30" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-white focus:outline-none focus:ring-2 focus:ring-rose-500">
+                </div>
+                <div id="modal-error" class="text-rose-400 text-xs hidden text-center font-medium">Wrong password, love!</div>
+                <div class="flex space-x-3">
+                    <button onclick="closeMoodModal()" class="flex-1 bg-slate-700 p-3 rounded-lg font-bold transition-colors">Cancel</button>
+                    <button id="save-btn" onclick="submitMood()" class="flex-1 bg-rose-600 p-3 rounded-lg font-bold transition-all disabled:opacity-50">Save</button>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-center text-slate-600 text-xs">Connected via the stars • Live</p>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+        // Using your provided configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyB2ed4z1pbRLDbaT_XNuXpTtoUhd9iwoyA",
+            authDomain: "friends-5148a.firebaseapp.com",
+            projectId: "friends-5148a",
+            storageBucket: "friends-5148a.firebasestorage.app",
+            messagingSenderId: "298472447809",
+            appId: "1:298472447809:web:396850ae74033edeae0bc0",
+            measurementId: "G-CTMKNE787G"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+        
+        // Environment App ID
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'friends-5148a-app';
+
+        let currentModalUser = '';
+        let currentUser = null;
+        const passwords = { hayden: 'iloverae', rae: 'ilovehayden' };
+
+        window.openMoodModal = (user) => {
+            currentModalUser = user;
+            document.getElementById('modal-title').innerText = `Set ${user.charAt(0).toUpperCase() + user.slice(1)}'s Mood`;
+            document.getElementById('mood-modal').style.display = 'flex';
+            document.getElementById('pass-input').value = '';
+            document.getElementById('mood-input').value = '';
+            document.getElementById('modal-error').classList.add('hidden');
+        };
+
+        window.closeMoodModal = () => {
+            document.getElementById('mood-modal').style.display = 'none';
+        };
+
+        window.submitMood = async () => {
+            const pwd = document.getElementById('pass-input').value;
+            const mood = document.getElementById('mood-input').value.trim();
+            const saveBtn = document.getElementById('save-btn');
+            
+            if (pwd !== passwords[currentModalUser]) {
+                document.getElementById('modal-error').classList.remove('hidden');
+                return;
+            }
+
+            if (!currentUser) {
+                console.log("Waiting for auth...");
+                return;
+            }
+
+            saveBtn.disabled = true;
+            saveBtn.innerText = 'Saving...';
+
+            try {
+                // MANDATORY RULE 1: Specific path structure
+                const moodDoc = doc(db, 'artifacts', appId, 'public', 'data', 'moods', currentModalUser);
+                await setDoc(moodDoc, { text: mood, timestamp: Date.now() });
+                closeMoodModal();
+            } catch (e) {
+                console.error("Error saving mood", e);
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.innerText = 'Save';
+            }
+        };
+
+        async function init() {
+            // MANDATORY RULE 3: Auth first
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (e) {
+                console.error("Auth init failed", e);
+            }
+            
+            onAuthStateChanged(auth, (user) => {
+                currentUser = user;
+                if (!user) return;
+
+                ['hayden', 'rae'].forEach(u => {
+                    const moodPath = doc(db, 'artifacts', appId, 'public', 'data', 'moods', u);
+                    onSnapshot(moodPath, (snapshot) => {
+                        const el = document.getElementById(`${u}-mood-display`);
+                        if (snapshot.exists() && snapshot.data().text) {
+                            el.innerText = `Mood: ${snapshot.data().text}`;
+                            el.classList.remove('hidden');
+                        } else {
+                            el.classList.add('hidden');
+                        }
+                    }, (err) => console.error("Firestore Listen Error:", err));
+                });
+            });
+        }
+
+        function updateTime() {
+            const now = new Date();
+            const ukDate = new Date(now.toLocaleString("en-US", { timeZone: "Europe/London" }));
+            const raeDate = new Date(ukDate.getTime() - (5 * 60 * 60 * 1000));
+
+            const formatT = (d) => d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
+            const formatD = (d) => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+
+            document.getElementById('hayden-time').textContent = formatT(ukDate);
+            document.getElementById('hayden-date').textContent = formatD(ukDate);
+            document.getElementById('rae-time').textContent = formatT(raeDate);
+            document.getElementById('rae-date').textContent = formatD(raeDate);
+        }
+
+        setInterval(updateTime, 1000);
+        updateTime();
+        init();
+    </script>
+</body>
+</html>
